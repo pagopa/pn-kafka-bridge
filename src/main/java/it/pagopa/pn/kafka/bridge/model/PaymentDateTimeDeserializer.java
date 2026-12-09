@@ -22,7 +22,10 @@ public class PaymentDateTimeDeserializer extends StdDeserializer<Instant> {
     private static final String EXPECTED_FORMAT = "Expected uuuu-MM-dd'T'HH:mm:ss.SSSSSS without offset";
     private static final DateTimeFormatter FORMATTER = new DateTimeFormatterBuilder()
             .appendValue(ChronoField.YEAR, 4)
-            .appendPattern("-MM-dd'T'HH:mm:ss.SSSSSS")
+            .appendPattern("-MM-dd'T'HH:mm:ss")
+            .optionalStart()
+            .appendFraction(ChronoField.NANO_OF_SECOND, 1, 9, true)
+            .optionalEnd()
             .toFormatter(Locale.ROOT)
             .withResolverStyle(ResolverStyle.STRICT);
 

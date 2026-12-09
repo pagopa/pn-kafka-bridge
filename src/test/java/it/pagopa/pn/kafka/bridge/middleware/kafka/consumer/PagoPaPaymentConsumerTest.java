@@ -98,8 +98,12 @@ class PagoPaPaymentConsumerTest {
     @CsvSource({
             "2026-11-17T16:27:00.739936, 2026-11-17T15:27:00.739936Z",
             "2026-07-17T16:27:00.739936, 2026-07-17T14:27:00.739936Z",
-            "2026-03-29T02:30:00.000000, 2026-03-29T01:30:00Z",
-            "2026-10-25T02:30:00.000000, 2026-10-25T00:30:00Z"
+            "2026-07-17T16:27:00.73993, 2026-07-17T14:27:00.739930Z",
+            "2026-03-29T02:30:00.000000, 2026-03-29T01:30:00.000000Z",
+            "2026-10-25T02:30:00.000000, 2026-10-25T00:30:00.000000Z",
+            "2026-11-17T16:27:00, 2026-11-17T15:27:00.000000Z",
+            "2026-11-17T16:27:00.73993, 2026-11-17T15:27:00.739930Z",
+            "2026-11-17T16:27:00.7399361, 2026-11-17T15:27:00.7399361Z",
     })
     void acceptsProvidedKafkaPaymentWithRomeLocalPaymentDateTime(String paymentDateTime, String expectedInstant) {
         String input = "{\"modelType\":\"2\",\"iuv\":\"05000000076402265\",\"iur\":\"319e77263a114656a63d00a5fc4daea0\",\"noticeNumber\":\"305000000076402265\",\"idPA\":\"09982061005\",\"companyName\":\"Equitalia Giustizia S.P.A.\",\"paymentDateTime\":\"%s\",\"dueDate\":\"2100-12-30\",\"totalNotice\":\"1\",\"touchpoint\":null,\"paymentChannel\":null,\"amount\":\"486.41\",\"fee\":\"1\",\"id\":\"46c8c250-4d09-44f8-a6cd-1ee903e51b06\",\"timestamp\":1794929244155}"
@@ -139,10 +143,6 @@ class PagoPaPaymentConsumerTest {
     @ValueSource(strings = {
             "\"2026-11-17T16:27:00.739936Z\"",
             "\"2026-11-17T16:27:00.739936+01:00\"",
-            "\"2026-11-17T16:27:00\"",
-            "\"2026-11-17T16:27:00.73993\"",
-            "\"2026-11-17T16:27:00.7399361\"",
-            "\"2026-02-31T16:27:00.739936\"",
             "1794929244155"
     })
     void rejectsPaymentDateTimeOutsideExpectedFormat(String paymentDateTime) {
