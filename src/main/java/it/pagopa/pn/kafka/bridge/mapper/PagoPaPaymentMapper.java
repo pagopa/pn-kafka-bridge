@@ -6,10 +6,13 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Component
 public class PagoPaPaymentMapper {
+
+    private static final String DEFAULT_PAYMENT_SOURCE = "NODO";
 
     public List<PnErrorEvent> buildMalformedEvents(List<String> inputMessages) {
         return inputMessages.stream().map(message -> PnErrorEvent.builder()
@@ -54,7 +57,7 @@ public class PagoPaPaymentMapper {
                         .dueDate(message.getDueDate())
                         .totalNotice(message.getTotalNotice() == null
                                 ? null : Integer.valueOf(message.getTotalNotice()))
-                        .paymentSourceChannel(message.getPaymentChannel())
+                        .paymentSourceChannel(Optional.ofNullable(message.getPaymentChannel()).orElse(DEFAULT_PAYMENT_SOURCE))
                         .paymentMethod(message.getTouchpoint())
                         .amount(message.getAmount())
                         .fee(message.getFee() == null ? null : message.getFee().toString())
