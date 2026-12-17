@@ -97,6 +97,7 @@ class PagoPaPaymentServiceBatchTest {
 
         verify(noticePaymentEvent).push(paymentBatches.capture());
         assertEquals(PnNoticePaymentEvent.Payload.builder()
+                .paymentSourceChannel("NODO") //DEFAULT VALUE
                 .sendIngestionTimestamp(Instant.EPOCH).kafkaPartition("0").build(), paymentBatches.getValue().getFirst().getPayload());
     }
 
